@@ -1,0 +1,26 @@
+#!/usr/sbin/nft -f
+
+table inet unwall_loopback
+delete table inet unwall_loopback
+
+table inet unwall_loopback {
+	chain output {
+		type filter hook output priority filter; policy accept;
+
+		oifname "lo" meta skuid "unwall" jump guard
+	}
+
+	chain guard {
+		ct state established,related accept
+		tcp dport { 1081, 1082, 9119, 9120-9123 } accept
+		ip daddr 127.0.0.1 meta l4proto { tcp, udp } th dport 53 accept
+		meta l4proto tcp counter reject with tcp reset
+		counter reject
+	}
+
+	chain input {
+		type filter hook input priority filter; policy accept;
+
+		iifname != "lo" tcp dport 9119 counter drop
+	}
+}

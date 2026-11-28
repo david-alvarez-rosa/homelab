@@ -1,0 +1,12 @@
+[Unit]
+Description=Loopback port filter for the unwall service user
+Before=unwall.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft -f /etc/unwall-loopback.nft
+ExecStop=/usr/sbin/nft delete table inet unwall_loopback
+
+[Install]
+WantedBy=multi-user.target
