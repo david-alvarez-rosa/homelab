@@ -32,3 +32,5 @@ srv/matrix.alvarezrosa.com/synapse-data/mautrix-whatsapp-work-registration.yaml 
 usr/local/sbin/unwall-autoban.py filter=git-crypt diff=git-crypt
 usr/local/sbin/unwall-bot-report.py filter=git-crypt diff=git-crypt
 usr/local/sbin/unwall-asn-update.py filter=git-crypt diff=git-crypt
+etc/postfix/vmailbox filter=git-crypt diff=git-crypt
+etc/postfix/virtual filter=git-crypt diff=git-crypt
