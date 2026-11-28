@@ -5,7 +5,8 @@ Wants=network-online.target
 
 [Service]
 DynamicUser=yes
-LoadCredential=registration:/srv/matrix.alvarezrosa.com/synapse-data/mautrix-whatsapp-registration.yaml
+LoadCredential=whatsapp:/srv/matrix.alvarezrosa.com/synapse-data/mautrix-whatsapp-registration.yaml
+LoadCredential=whatsapp-work:/srv/matrix.alvarezrosa.com/synapse-data/mautrix-whatsapp-work-registration.yaml
 StateDirectory=matrix-transcriber
 CacheDirectory=matrix-transcriber
 Environment=HF_HUB_OFFLINE=1

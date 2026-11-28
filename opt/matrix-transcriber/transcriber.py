@@ -4,6 +4,7 @@ import json
 import logging
 import os
 import re
+import threading
 import time
 import urllib.parse
 
@@ -11,15 +12,13 @@ import requests
 from faster_whisper import WhisperModel, decode_audio
 
 BASE = os.environ.get("MATRIX_URL", "http://127.0.0.1:8008")
-USER = os.environ.get("MATRIX_USER", "@david:matrix.alvarezrosa.com")
-GHOSTS = re.compile(os.environ.get("MATRIX_GHOSTS", r"^@whatsapp_.+:matrix\.alvarezrosa\.com$"))
 MODEL = os.environ.get("WHISPER_MODEL", "large-v3-turbo")
 LANGUAGES = os.environ.get("WHISPER_LANGUAGES", "es,en").split(",")
 THREADS = int(os.environ.get("WHISPER_THREADS", "8"))
 MAX_SECONDS = int(os.environ.get("MAX_SECONDS", "1800"))
-STATE = os.path.join(os.environ.get("STATE_DIRECTORY", "."), "since")
+STATE = os.environ.get("STATE_DIRECTORY", ".")
 CACHE = os.environ.get("CACHE_DIRECTORY")
-REGISTRATION = os.path.join(os.environ.get("CREDENTIALS_DIRECTORY", "."), "registration")
+CREDENTIALS = os.environ.get("CREDENTIALS_DIRECTORY", ".")
 VOICE = "org.matrix.msc3245.voice"
 DOUBLE_PUPPET = "fi.mau.double_puppet_source"
 PREFIX = "🎙️ "
@@ -37,19 +36,28 @@ FILTER = json.dumps({
 log = logging.getLogger("transcriber")
 
 
-def read_token():
-    with open(REGISTRATION) as f:
-        m = re.search(r"^as_token:\s*[\"\x27]?([^\"\x27\s]+)", f.read(), re.M)
-    return m.group(1)
+def accounts():
+    for name in sorted(os.listdir(CREDENTIALS)):
+        with open(os.path.join(CREDENTIALS, name)) as f:
+            text = f.read()
+        token = re.search(r"^as_token:\s*[\"\x27]?([^\"\x27\s]+)", text, re.M).group(1)
+        spaces = re.findall(r"regex:\s*[\"\x27]?(\S+?)[\"\x27]?\s*\n\s*exclusive:\s*(true|false)", text)
+        ghosts = re.compile("|".join(r for r, exclusive in spaces if exclusive == "true"))
+        for regex, exclusive in spaces:
+            if exclusive == "false":
+                yield Matrix(token, re.sub(r"\\(.)", r"\1", regex.strip("^$")), ghosts)
 
 
 class Matrix:
-    def __init__(self, token):
+    def __init__(self, token, user, ghosts):
+        self.user = user
+        self.ghosts = ghosts
+        self.state = os.path.join(STATE, "since." + user)
         self.session = requests.Session()
         self.session.headers["Authorization"] = "Bearer " + token
 
     def sync(self, since, timeout):
-        params = {"user_id": USER, "filter": FILTER, "set_presence": "offline", "timeout": str(timeout)}
+        params = {"user_id": self.user, "filter": FILTER, "set_presence": "offline", "timeout": str(timeout)}
         if since:
             params["since"] = since
         r = self.session.get(BASE + "/_matrix/client/v3/sync", params=params, timeout=timeout / 1000 + 60)
@@ -60,7 +68,7 @@ class Matrix:
         server, media = mxc.removeprefix("mxc://").split("/", 1)
         r = self.session.get(
             "%s/_matrix/client/v1/media/download/%s/%s" % (BASE, server, media),
-            params={"user_id": USER},
+            params={"user_id": self.user},
             timeout=300,
         )
         r.raise_for_status()
@@ -76,30 +84,43 @@ class Matrix:
         r.raise_for_status()
         return r.json()["event_id"]
 
+    def is_voice(self, event):
+        c = event.get("content") or {}
+        return (
+            event.get("type") == "m.room.message"
+            and c.get("msgtype") == "m.audio"
+            and VOICE in c
+            and "m.new_content" not in c
+            and isinstance(c.get("url"), str)
+            and (event.get("sender") == self.user or self.ghosts.match(event.get("sender", "")))
+        )
+
+    def load_since(self):
+        try:
+            with open(self.state) as f:
+                return f.read().strip() or None
+        except FileNotFoundError:
+            return None
+
+    def save_since(self, since):
+        with open(self.state + ".tmp", "w") as f:
+            f.write(since)
+        os.replace(self.state + ".tmp", self.state)
+
 
 class Transcriber:
     def __init__(self):
+        self.lock = threading.Lock()
         self.model = WhisperModel(MODEL, device="cpu", compute_type="int8", cpu_threads=THREADS, download_root=CACHE)
 
     def __call__(self, data):
         audio = decode_audio(io.BytesIO(data))
-        _, _, probs = self.model.detect_language(audio, vad_filter=True)
-        scores = {lang: p for lang, p in probs if lang in LANGUAGES}
-        language = max(LANGUAGES, key=lambda lang: scores.get(lang, 0))
-        segments, _ = self.model.transcribe(audio, language=language, vad_filter=True, beam_size=5)
-        return language, " ".join(s.text.strip() for s in segments).strip()
-
-
-def is_voice(event):
-    c = event.get("content") or {}
-    return (
-        event.get("type") == "m.room.message"
-        and c.get("msgtype") == "m.audio"
-        and VOICE in c
-        and "m.new_content" not in c
-        and isinstance(c.get("url"), str)
-        and (event.get("sender") == USER or GHOSTS.match(event.get("sender", "")))
-    )
+        with self.lock:
+            _, _, probs = self.model.detect_language(audio, vad_filter=True)
+            scores = {lang: p for lang, p in probs if lang in LANGUAGES}
+            language = max(LANGUAGES, key=lambda lang: scores.get(lang, 0))
+            segments, _ = self.model.transcribe(audio, language=language, vad_filter=True, beam_size=5)
+            return language, " ".join(s.text.strip() for s in segments).strip()
 
 
 def handle(mx, transcribe, room, event):
@@ -118,7 +139,7 @@ def handle(mx, transcribe, room, event):
         "body": PREFIX + text,
         "m.relates_to": {"m.in_reply_to": {"event_id": event["event_id"]}},
     }
-    if event["sender"] == USER:
+    if event["sender"] == mx.user:
         content[DOUBLE_PUPPET] = "mautrix-whatsapp"
     txn = "transcribe-" + hashlib.sha256(event["event_id"].encode()).hexdigest()[:32]
     reply = mx.send(room, event["sender"], content, txn)
@@ -128,46 +149,49 @@ def handle(mx, transcribe, room, event):
     )
 
 
-def load_since():
-    try:
-        with open(STATE) as f:
-            return f.read().strip() or None
-    except FileNotFoundError:
-        return None
-
-
-def save_since(since):
-    with open(STATE + ".tmp", "w") as f:
-        f.write(since)
-    os.replace(STATE + ".tmp", STATE)
-
-
-def main():
-    logging.basicConfig(level=logging.INFO, format="%(message)s")
-    mx = Matrix(read_token())
-    transcribe = Transcriber()
-    since = load_since()
+def run(mx, transcribe):
+    since = mx.load_since()
     if since is None:
         since = mx.sync(None, 0)["next_batch"]
-        save_since(since)
-    log.info("ready: %s on %d threads, languages %s", MODEL, THREADS, ",".join(LANGUAGES))
+        mx.save_since(since)
+    log.info("syncing as %s", mx.user)
     while True:
         try:
             data = mx.sync(since, 30000)
         except requests.RequestException as e:
-            log.warning("sync failed: %s", e)
+            log.warning("sync as %s failed: %s", mx.user, e)
             time.sleep(10)
             continue
         for room, info in data.get("rooms", {}).get("join", {}).items():
             for event in info.get("timeline", {}).get("events", []):
-                if not is_voice(event):
+                if not mx.is_voice(event):
                     continue
                 try:
                     handle(mx, transcribe, room, event)
                 except Exception:
                     log.exception("failed %s in %s", event.get("event_id"), room)
         since = data["next_batch"]
-        save_since(since)
+        mx.save_since(since)
+
+
+def guard(mx, transcribe):
+    try:
+        run(mx, transcribe)
+    except BaseException:
+        log.exception("sync as %s died", mx.user)
+    finally:
+        os._exit(1)
+
+
+def main():
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
+    transcribe = Transcriber()
+    log.info("ready: %s on %d threads, languages %s", MODEL, THREADS, ",".join(LANGUAGES))
+    threads = [threading.Thread(target=guard, args=(mx, transcribe)) for mx in accounts()]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
 
 
 if __name__ == "__main__":
