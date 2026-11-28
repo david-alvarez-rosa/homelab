@@ -29,3 +29,6 @@ etc/unwall-autoban-allow filter=git-crypt diff=git-crypt
 srv/matrix.alvarezrosa.com/mautrix-whatsapp-work/config.yaml filter=git-crypt diff=git-crypt
 srv/matrix.alvarezrosa.com/mautrix-whatsapp-work/registration.yaml filter=git-crypt diff=git-crypt
 srv/matrix.alvarezrosa.com/synapse-data/mautrix-whatsapp-work-registration.yaml filter=git-crypt diff=git-crypt
+usr/local/sbin/unwall-autoban.py filter=git-crypt diff=git-crypt
+usr/local/sbin/unwall-bot-report.py filter=git-crypt diff=git-crypt
+usr/local/sbin/unwall-asn-update.py filter=git-crypt diff=git-crypt
