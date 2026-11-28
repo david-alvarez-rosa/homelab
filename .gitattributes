@@ -26,3 +26,6 @@ etc/nginx/conf.d/unwall.app.conf filter=git-crypt diff=git-crypt
 etc/nginx/conf.d/unwall-blocklist.conf filter=git-crypt diff=git-crypt
 etc/nginx/unwall_frame_protection.conf filter=git-crypt diff=git-crypt
 etc/unwall-autoban-allow filter=git-crypt diff=git-crypt
+srv/matrix.alvarezrosa.com/mautrix-whatsapp-work/config.yaml filter=git-crypt diff=git-crypt
+srv/matrix.alvarezrosa.com/mautrix-whatsapp-work/registration.yaml filter=git-crypt diff=git-crypt
+srv/matrix.alvarezrosa.com/synapse-data/mautrix-whatsapp-work-registration.yaml filter=git-crypt diff=git-crypt

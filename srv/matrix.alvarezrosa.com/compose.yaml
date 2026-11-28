@@ -38,5 +38,13 @@ services:
       - ./mautrix-whatsapp:/data
     depends_on:
       - synapse
+  mautrix-whatsapp-work:
+    image: dock.mau.dev/mautrix/whatsapp:v0.2611.0
+    container_name: mautrix-whatsapp-work
+    restart: unless-stopped
+    volumes:
+      - ./mautrix-whatsapp-work:/data
+    depends_on:
+      - synapse
 volumes:
   synapse-db-data:

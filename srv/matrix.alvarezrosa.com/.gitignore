@@ -8,3 +8,7 @@ mautrix-whatsapp/*
 !synapse-data/mautrix-whatsapp-registration.yaml
 !mautrix-whatsapp/config.yaml
 !mautrix-whatsapp/registration.yaml
+mautrix-whatsapp-work/*
+!synapse-data/mautrix-whatsapp-work-registration.yaml
+!mautrix-whatsapp-work/config.yaml
+!mautrix-whatsapp-work/registration.yaml
