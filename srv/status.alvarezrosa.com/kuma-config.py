@@ -36,6 +36,9 @@ for old, new in (("LTE modem (GB)", "LTE Digi (GB)"), ("LTE tunnel (wg1)", "LTE 
         api.edit_monitor(existing[old], name=new)
         existing[new] = existing.pop(old)
 
+if "dhevt6e4rtgbtr3jh53xrpwmgtilkah6nyjujocsspssrsexc7omxhid.onion" in existing:
+    api.edit_monitor(existing["dhevt6e4rtgbtr3jh53xrpwmgtilkah6nyjujocsspssrsexc7omxhid.onion"], accepted_statuscodes=["300-399"], maxredirects=0)
+
 NOTIFY = "Email — david@alvarezrosa.com"
 notifications = {n["name"]: n["id"] for n in api.get_notifications()}
 if NOTIFY not in notifications:
@@ -76,7 +79,9 @@ sites = [
     ensure("unwall.app", type=MonitorType.HTTP, url="https://unwall.app", parent=g_sites, accepted_statuscodes=OK),
     ensure("live.unwall.app", type=MonitorType.HTTP, url="https://live.unwall.app", parent=g_sites, accepted_statuscodes=OK),
     ensure("david.alvarezrosa.com", type=MonitorType.HTTP, url="https://david.alvarezrosa.com", parent=g_sites, accepted_statuscodes=OK),
-    ensure("dhevt6e4rtgbtr3jh53xrpwmgtilkah6nyjujocsspssrsexc7omxhid.onion", type=MonitorType.HTTP, url="http://host.docker.internal:8080", parent=g_sites, accepted_statuscodes=OK, headers='{"Host": "dhevt6e4rtgbtr3jh53xrpwmgtilkah6nyjujocsspssrsexc7omxhid.onion"}'),
+    ensure("dalvrosaxg5lmevb72jfblxqamcpku7gfmo7megnm4mbxx5v7frmzrqd.onion", type=MonitorType.HTTP, url="http://host.docker.internal:8080", parent=g_sites, accepted_statuscodes=OK, headers='{"Host": "dalvrosaxg5lmevb72jfblxqamcpku7gfmo7megnm4mbxx5v7frmzrqd.onion"}'),
+    ensure("dhevt6e4rtgbtr3jh53xrpwmgtilkah6nyjujocsspssrsexc7omxhid.onion", type=MonitorType.HTTP, url="http://host.docker.internal:8080", parent=g_sites, accepted_statuscodes=["300-399"], maxredirects=0, headers='{"Host": "dhevt6e4rtgbtr3jh53xrpwmgtilkah6nyjujocsspssrsexc7omxhid.onion"}'),
+    ensure("unwallrr5ydncrpmg7sz5cpk65mjipirje5ynbz3hawtmkfdhksnx2yd.onion", type=MonitorType.HTTP, url="http://host.docker.internal:8081", parent=g_sites, accepted_statuscodes=OK, headers='{"Host": "unwallrr5ydncrpmg7sz5cpk65mjipirje5ynbz3hawtmkfdhksnx2yd.onion"}'),
     ensure("213.32.19.229", type=MonitorType.HTTP, url="https://213.32.19.229/", parent=g_sites, accepted_statuscodes=OK),
     ensure("david.alvarezrosa.com/tres-en-raya", type=MonitorType.HTTP, url="https://david.alvarezrosa.com/tres-en-raya/", parent=g_sites, accepted_statuscodes=OK),
     ensure("david.alvarezrosa.com/dn", type=MonitorType.HTTP, url="https://david.alvarezrosa.com/dn/", parent=g_sites, accepted_statuscodes=OK),
