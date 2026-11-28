@@ -1,0 +1,14 @@
+[Unit]
+Description=Reroute ISP-blocked Cloudflare addresses to reachable ones
+After=network-online.target nftables.service
+Wants=network-online.target
+
+[Service]
+EnvironmentFile=-/etc/default/unwall-cf-reroute
+ExecStart=/usr/local/sbin/unwall-cf-reroute.py
+ExecStopPost=/usr/local/sbin/unwall-cf-reroute.py --remove
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
