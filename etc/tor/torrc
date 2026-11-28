@@ -2,3 +2,5 @@ HiddenServiceDir /var/lib/tor/hidden_service/
 HiddenServicePort 80 127.0.0.1:8080
 HiddenServiceDir /var/lib/tor/unwall/
 HiddenServicePort 80 127.0.0.1:8081
+HiddenServiceDir /var/lib/tor/dalvrosa/
+HiddenServicePort 80 127.0.0.1:8080
