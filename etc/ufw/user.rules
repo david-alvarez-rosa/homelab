@@ -47,6 +47,9 @@
 ### tuple ### allow tcp 22 0.0.0.0/0 any 0.0.0.0/0 in
 -A ufw-user-input -p tcp --dport 22 -j ACCEPT
 
+### tuple ### allow tcp 8081 0.0.0.0/0 any 172.16.0.0/12 in comment=757074696d652d6b756d6120756e77616c6c206f6e696f6e2076686f7374206865616c7468636865636b
+-A ufw-user-input -p tcp --dport 8081 -s 172.16.0.0/12 -j ACCEPT
+
 ### END RULES ###
 
 ### LOGGING ###
