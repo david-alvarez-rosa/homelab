@@ -22,7 +22,6 @@ BAN_DAYS = 7
 MIN_AUTOMATION = 20
 MIN_SERVED = 3
 LINE = re.compile(r'^\S+ (\S+) (\d+) proof="([^"]*)" origin="[^"]*" site=\S* dest=\S* mode=\S* asn=\S* lang="([^"]*)" "\S+ (\S+)[^"]*" "([^"]*)"')
-# Shared egresses where one address fronts many unrelated people: Cloudflare WARP / Private Relay.
 SHARED = ["104.28.0.0/16", "2a09:bac0::/29"]
 
 
@@ -38,7 +37,6 @@ def allowed():
     except OSError:
         pass
     try:
-        # Already blocked by hand; a second entry only earns a duplicate-network warning.
         nets += re.findall(r"^\s*([0-9a-fA-F.:]+(?:/\d+)?) 1;", open(STATIC).read(), re.M)
     except OSError:
         pass

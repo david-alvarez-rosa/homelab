@@ -7,10 +7,8 @@ DATA = "/var/lib/unwall-asn/ip2asn-combined.tsv.gz"
 OUT = "/etc/nginx/conf.d/unwall-hosting-asn.conf"
 
 KW = re.compile(r"\b(hosting|hoster|webhost|cloud|servers?|vps|datacent(er|re)|data cent(er|re)|dedicated|colocation|digitalocean|ovh|hetzner|linode|vultr|choopa|contabo|leaseweb|g-core|gcore|frantech|ponynet|oracle|amazon|aws|google|microsoft|azure|alibaba|tencent|scaleway|hostinger|ionos|psychz|quadranet|zenlayer|netcup|aeza)\b", re.I)
-# Hosts behind the 2026-11 sweeps whose AS names don't say so.
 EXTRA = {215467, 40663, 44894, 202422, 53667, 36114, 40021, 209101, 215811, 43362, 34665, 35100, 11878,
          20738, 44144, 202044, 11798, 36352, 18779}
-# Real people egress here: WARP, iCloud Private Relay, Zscaler, consumer VPNs, and ISPs whose names match KW.
 KEEP = {13335, 54113, 20940, 16625, 36183, 62044, 22616, 212238, 60068, 9009, 16591, 35540, 41012, 394089}
 
 def fetch():

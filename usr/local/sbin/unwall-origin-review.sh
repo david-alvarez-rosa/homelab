@@ -1,5 +1,4 @@
 #!/bin/bash
-# Summarises the nginx shadow logs. Prints to stdout; with --mail, sends it to root instead.
 set -u
 D=/var/log/nginx
 TESTS='evil\.example|evilunwall\.app|shadowlog-test|^[^ ]+ 127\.0\.0\.1 '

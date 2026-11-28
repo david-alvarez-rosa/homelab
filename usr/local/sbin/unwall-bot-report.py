@@ -161,7 +161,6 @@ def proof_report(paths, out):
             if proof == "-":
                 noproof_ua[ua[:70]] += 1
         elif st == "403":
-            # /xfetch relays the publisher's own status, so its 403s are mostly upstream refusals.
             denied[key + (("xfetch (incl. upstream 403s)",) if path.startswith("/xfetch") else ("HeadlessChrome",) if "HeadlessChrome" in ua else ())] += 1
     n = sum(served.values())
     if not n:
