@@ -4,5 +4,9 @@ window.addEventListener("keydown", (e) => {
   const t = e.target;
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT")) return;
   if (document.querySelector(".mx_Dialog_wrapper, .mx_ContextualMenu, .mx_ReplyPreview, .mx_EditMessageComposer, .mx_Autocomplete_Completion, .mx_RoomView_searchResultsPanel")) return;
-  setTimeout(() => { location.hash = "#/home"; });
+  const room = decodeURIComponent(location.hash.slice(7).split(/[/?]/)[0]);
+  let space = null;
+  try { space = localStorage.getItem("mx_active_space"); } catch {}
+  const target = space && space.startsWith("!") && space !== room ? "#/room/" + space : "#/home";
+  setTimeout(() => { location.hash = target; });
 }, true);
