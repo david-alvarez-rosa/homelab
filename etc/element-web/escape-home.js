@@ -2,7 +2,8 @@ window.addEventListener("keydown", (e) => {
   if (e.key !== "Escape" || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || e.isComposing) return;
   if (!location.hash.startsWith("#/room/")) return;
   const t = e.target;
-  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT")) return;
+  const spaceSearch = t && t.tagName === "INPUT" && !t.value && t.closest(".mx_SpaceHierarchy_search");
+  if (t && !spaceSearch && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT")) return;
   if (document.querySelector(".mx_Dialog_wrapper, .mx_ContextualMenu, .mx_ReplyPreview, .mx_EditMessageComposer, .mx_Autocomplete_Completion, .mx_RoomView_searchResultsPanel")) return;
   const room = decodeURIComponent(location.hash.slice(7).split(/[/?]/)[0]);
   let space = null;
