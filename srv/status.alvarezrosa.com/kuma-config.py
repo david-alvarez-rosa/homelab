@@ -88,6 +88,7 @@ sites = [
     ensure("david.alvarezrosa.com/pasatiempos-dn", type=MonitorType.HTTP, url="https://david.alvarezrosa.com/pasatiempos-dn/", parent=g_sites, accepted_statuscodes=OK),
     ensure("analytics.alvarezrosa.com", type=MonitorType.HTTP, url="https://analytics.alvarezrosa.com", parent=g_sites, accepted_statuscodes=OK),
     ensure("chat.alvarezrosa.com", type=MonitorType.KEYWORD, url="https://chat.alvarezrosa.com/", keyword="<title>Element</title>", parent=g_sites, accepted_statuscodes=OK),
+    ensure("chat.alvarezmagan.com", type=MonitorType.KEYWORD, url="https://chat.alvarezmagan.com/", keyword="<title>Element</title>", parent=g_sites, accepted_statuscodes=OK),
     ensure("matrix.alvarezrosa.com", type=MonitorType.KEYWORD, url="https://matrix.alvarezrosa.com/_matrix/client/versions", keyword='"versions"', parent=g_sites, accepted_statuscodes=OK),
     ensure("irc.alvarezrosa.com", type=MonitorType.KEYWORD, url="https://irc.alvarezrosa.com/", keyword="<title>ZNC - Web Frontend</title>", parent=g_sites, accepted_statuscodes=OK),
     ensure("cloud.alvarezrosa.com", type=MonitorType.KEYWORD, url="https://cloud.alvarezrosa.com/status.php", keyword='"installed":true', parent=g_sites, accepted_statuscodes=OK),
