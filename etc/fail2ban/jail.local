@@ -3,7 +3,7 @@ backend = systemd
 bantime = 1h
 findtime = 10m
 maxretry = 5
-ignoreip = 127.0.0.1/8 ::1 10.0.0.0/24
+ignoreip = 127.0.0.1/8 ::1 10.0.0.0/24 172.16.0.0/12
 banaction = nftables[type=allports]
 banaction_allports = nftables[type=allports]
 
@@ -12,6 +12,10 @@ enabled = true
 
 [dovecot]
 enabled = true
+findtime = 1d
+bantime = 1w
 
 [postfix-sasl]
 enabled = true
+findtime = 1d
+bantime = 1w
