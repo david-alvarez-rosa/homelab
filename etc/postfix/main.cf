@@ -57,3 +57,4 @@ smtpd_sender_login_maps = regexp:/etc/postfix/sender_login
 delay_warning_time = 4h
 maximal_queue_lifetime = 10d
 smtp_reply_filter = regexp:/etc/postfix/smtp_reply_filter
+smtpd_discard_ehlo_keywords = dsn
