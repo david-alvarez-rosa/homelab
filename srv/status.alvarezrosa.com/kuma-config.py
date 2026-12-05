@@ -101,6 +101,12 @@ sites = [
     ensure("share.alvarezmagan.com", type=MonitorType.HTTP, url="https://share.alvarezmagan.com", parent=g_sites, maxredirects=0, accepted_statuscodes=["301"]),
     ensure("beta.alvarezrosa.com", type=MonitorType.HTTP, url="https://beta.alvarezrosa.com", parent=g_sites, accepted_statuscodes=["200-299", "401"]),
     ensure("recomprehension.com", type=MonitorType.HTTP, url="https://recomprehension.com", parent=g_sites, accepted_statuscodes=OK),
+    ensure("relevo.now", type=MonitorType.KEYWORD, url="https://relevo.now", keyword="<title>Relevo", parent=g_sites, accepted_statuscodes=OK),
+    ensure("app.relevo.now", type=MonitorType.KEYWORD, url="https://app.relevo.now/api/v1/utils/health-check/", keyword="true", parent=g_sites, accepted_statuscodes=OK),
+    ensure("analytics.relevo.now", type=MonitorType.HTTP, url="https://analytics.relevo.now", parent=g_sites, accepted_statuscodes=OK),
+    ensure("www.relevo.now", type=MonitorType.HTTP, url="https://www.relevo.now", parent=g_sites, maxredirects=0, accepted_statuscodes=["301"]),
+    ensure("beta.relevo.now", type=MonitorType.KEYWORD, url="https://beta.relevo.now", keyword="<title>Relevo", parent=g_sites, accepted_statuscodes=OK),
+    ensure("app-beta.relevo.now", type=MonitorType.KEYWORD, url="https://app-beta.relevo.now/api/v1/utils/health-check/", keyword="true", parent=g_sites, accepted_statuscodes=OK),
 ]
 apis = [
     ensure("api.alvarezrosa.com", type=MonitorType.HTTP, url="https://api.alvarezrosa.com", parent=g_api, accepted_statuscodes=API),
@@ -111,6 +117,11 @@ mirrors = [
     ensure("direct.live.unwall.app", type=MonitorType.HTTP, url="https://direct.live.unwall.app", parent=g_mirrors, accepted_statuscodes=OK),
     ensure("direct.api.unwall.app", type=MonitorType.KEYWORD, url="https://direct.api.unwall.app/bootstrap", keyword="{", parent=g_mirrors, accepted_statuscodes=OK),
     ensure("direct.david.alvarezrosa.com", type=MonitorType.HTTP, url="https://direct.david.alvarezrosa.com", parent=g_mirrors, accepted_statuscodes=OK),
+    ensure("direct.relevo.now", type=MonitorType.KEYWORD, url="https://direct.relevo.now", keyword="<title>Relevo", parent=g_mirrors, accepted_statuscodes=OK),
+    ensure("direct.app.relevo.now", type=MonitorType.KEYWORD, url="https://direct.app.relevo.now/api/v1/utils/health-check/", keyword="true", parent=g_mirrors, accepted_statuscodes=OK),
+    ensure("direct.analytics.relevo.now", type=MonitorType.HTTP, url="https://direct.analytics.relevo.now", parent=g_mirrors, accepted_statuscodes=OK),
+    ensure("direct.beta.relevo.now", type=MonitorType.KEYWORD, url="https://direct.beta.relevo.now", keyword="<title>Relevo", parent=g_mirrors, accepted_statuscodes=OK),
+    ensure("direct.app-beta.relevo.now", type=MonitorType.KEYWORD, url="https://direct.app-beta.relevo.now/api/v1/utils/health-check/", keyword="true", parent=g_mirrors, accepted_statuscodes=OK),
 ]
 mail = [
     ensure("Mail — Inbound (SMTP)", type=MonitorType.PORT, hostname="host.docker.internal", port=25, parent=g_mail),
