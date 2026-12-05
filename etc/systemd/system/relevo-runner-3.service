@@ -1,0 +1,18 @@
+[Unit]
+Description=GitHub Actions self-hosted runner (relevo 3)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=relevo-runner
+WorkingDirectory=/opt/relevo-runner-3
+ExecStart=/opt/relevo-runner-3/bin/runsvc.sh
+KillMode=process
+KillSignal=SIGTERM
+TimeoutStopSec=5min
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

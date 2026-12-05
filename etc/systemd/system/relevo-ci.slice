@@ -1,0 +1,11 @@
+[Unit]
+Description=Relevo CI runners
+
+[Slice]
+CPUAccounting=yes
+MemoryAccounting=yes
+CPUWeight=20
+IOWeight=50
+CPUQuota=1200%
+MemoryHigh=14G
+MemoryMax=18G
