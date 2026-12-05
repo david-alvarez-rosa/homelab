@@ -34,3 +34,4 @@ usr/local/sbin/unwall-bot-report.py filter=git-crypt diff=git-crypt
 usr/local/sbin/unwall-asn-update.py filter=git-crypt diff=git-crypt
 etc/postfix/vmailbox filter=git-crypt diff=git-crypt
 etc/postfix/virtual filter=git-crypt diff=git-crypt
+etc/postfix/sender_login filter=git-crypt diff=git-crypt
