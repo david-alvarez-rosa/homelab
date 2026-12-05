@@ -117,6 +117,7 @@ mail = [
     ensure("Mail — Submission", type=MonitorType.PORT, hostname="host.docker.internal", port=465, parent=g_mail),
     ensure("Mail — IMAP", type=MonitorType.PORT, hostname="host.docker.internal", port=993, parent=g_mail),
     ensure("Mail — rspamd", type=MonitorType.PUSH, parent=g_mail),
+    ensure("Mail — Outlook delivery", type=MonitorType.PUSH, parent=g_mail, interval=23400),
 ]
 infra = [ensure("SSH", type=MonitorType.PORT, hostname="host.docker.internal", port=22, parent=g_infra)]
 infra.append(ensure("ssh.alvarezrosa.com", type=MonitorType.PORT, hostname="ssh.alvarezrosa.com", port=22, parent=g_infra, url="ssh://ssh.alvarezrosa.com"))

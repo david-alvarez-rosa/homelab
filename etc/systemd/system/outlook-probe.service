@@ -1,0 +1,7 @@
+[Unit]
+Description=Probe Outlook consumer MX for the S3150 block
+After=network-online.target docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/outlook-probe

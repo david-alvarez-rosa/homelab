@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -uo pipefail
+
+ENV_FILE="/srv/status.alvarezrosa.com/.kuma-push.env"
+BASE="http://127.0.0.1:3011/api/push"
+MX="hotmail-com.olc.protection.outlook.com"
+SRC="10.0.0.2"
+
+[ -r "$ENV_FILE" ] && . "$ENV_FILE"
+
+reply=$( ( printf 'EHLO mail.alvarezrosa.com\r\n'; sleep 4; printf 'MAIL FROM:<postmaster@alvarezrosa.com>\r\n'; sleep 5; printf 'QUIT\r\n'; sleep 1 ) | nc -s "$SRC" -w 20 "$MX" 25 | tr -d '\r' | grep -E '^(250 2\.1\.0|[45][0-9]{2} )' | head -1 )
+
+[ -z "$reply" ] && { echo "no reply from $MX"; exit 0; }
+
+status="down"
+[ "${reply:0:3}" = "250" ] && status="up"
+echo "$status: $reply"
+
+[ -z "${OUTLOOK_TOKEN:-}" ] && exit 0
+curl -fsS -m 10 -o /dev/null -G "$BASE/$OUTLOOK_TOKEN" \
+  --data-urlencode "status=$status" \
+  --data-urlencode "msg=${reply:0:200}" || true
