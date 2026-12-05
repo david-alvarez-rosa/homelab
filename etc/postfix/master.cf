@@ -39,3 +39,5 @@ subcleanup unix n       -       y       -       0       cleanup
 
 bulk      unix  -       -       n       -       -       smtp
   -o syslog_name=postfix/bulk
+  -o myhostname=bulk.mail.alvarezrosa.com
+  -o smtp_helo_name=mail.alvarezrosa.com
