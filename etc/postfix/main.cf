@@ -52,3 +52,4 @@ smtpd_authorized_xclient_hosts =
 message_size_limit = 31457280
 bulk_destination_concurrency_limit = 1
 bulk_destination_rate_delay = 60s
+smtpd_recipient_restrictions = check_client_access inline:{10.0.0.2=OK}, check_recipient_access regexp:/etc/postfix/recipient_access

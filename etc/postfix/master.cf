@@ -36,6 +36,7 @@ lmtp       unix  -       -       n       -       -       lmtp
 subcleanup unix n       -       y       -       0       cleanup
   -o syslog_name=postfix/subcleanup
   -o header_checks=regexp:/etc/postfix/submission_header_checks
+  -o sender_bcc_maps=regexp:/etc/postfix/sender_bcc
 
 bulk      unix  -       -       n       -       -       smtp
   -o syslog_name=postfix/bulk

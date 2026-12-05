@@ -1,0 +1,3 @@
+if !/^admin@relevo\.now$/
+/^[^+@]+@relevo\.now$/ admin+sent@relevo.now
+endif
