@@ -54,3 +54,6 @@ bulk_destination_concurrency_limit = 1
 bulk_destination_rate_delay = 60s
 smtpd_recipient_restrictions = check_client_access inline:{10.0.0.2=OK}, check_recipient_access regexp:/etc/postfix/recipient_access
 smtpd_sender_login_maps = regexp:/etc/postfix/sender_login
+delay_warning_time = 4h
+maximal_queue_lifetime = 10d
+smtp_reply_filter = regexp:/etc/postfix/smtp_reply_filter
