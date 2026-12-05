@@ -12,6 +12,7 @@ dump() {
 dump manual-install-nextcloud-aio-database-1 nextcloud nextcloud_database nextcloud
 dump analyticsalvarezrosacom-db-1 umami umami umami
 dump synapse-db synapse synapse synapse
+dump relevonow-db-1 postgres app relevo
 for db in /var/lib/unwall/stats.db \
           /var/lib/api/subscriptions.db \
           /srv/matrix.alvarezrosa.com/mautrix-whatsapp/mautrix-whatsapp.db \
