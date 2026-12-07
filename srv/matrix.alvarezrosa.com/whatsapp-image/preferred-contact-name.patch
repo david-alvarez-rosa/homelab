@@ -1,0 +1,56 @@
+diff --git i/pkg/connector/userinfo.go w/pkg/connector/userinfo.go
+index 387971e..dcb7381 100644
+--- i/pkg/connector/userinfo.go
++++ w/pkg/connector/userinfo.go
+@@ -6,6 +6,7 @@ import (
+ 	"errors"
+ 	"fmt"
+ 	"math/rand/v2"
++	"os"
+ 	"regexp"
+ 	"strconv"
+ 	"time"
+@@ -271,6 +272,9 @@ func (wa *WhatsAppClient) contactToUserInfo(ctx context.Context, jid types.JID,
+ 			}
+ 		}
+ 	}
++	if name := wa.preferredContactName(ctx, jid, altJID); name != "" {
++		contact.FullName = name
++	}
+ 	var phone string
+ 	if jid.Server == types.DefaultUserServer {
+ 		phone = "+" + jid.User
+@@ -295,6 +299,33 @@ func (wa *WhatsAppClient) contactToUserInfo(ctx context.Context, jid types.JID,
+ 	return ui
+ }
+ 
++func (wa *WhatsAppClient) preferredContactName(ctx context.Context, jids ...types.JID) string {
++	id := networkid.UserLoginID(os.Getenv("WHATSAPP_NAME_LOGIN"))
++	if id == "" || id == wa.UserLogin.ID {
++		return ""
++	}
++	login := wa.Main.Bridge.GetCachedUserLoginByID(id)
++	if login == nil {
++		return ""
++	}
++	preferred, ok := login.Client.(*WhatsAppClient)
++	if !ok || preferred == nil {
++		return ""
++	}
++	for _, jid := range jids {
++		if jid.Server != types.DefaultUserServer {
++			continue
++		}
++		contact, err := preferred.GetStore().Contacts.GetContact(ctx, jid)
++		if err != nil {
++			zerolog.Ctx(ctx).Err(err).Stringer("jid", jid).Msg("Failed to get preferred contact name")
++		} else if contact.FullName != "" {
++			return contact.FullName
++		}
++	}
++	return ""
++}
++
+ func updateGhostLastSyncAt(_ context.Context, ghost *bridgev2.Ghost) bool {
+ 	meta := ghost.Metadata.(*waid.GhostMetadata)
+ 	forceSave := ResyncMinInterval < 24*time.Hour || time.Since(meta.LastSync.Time) > 24*time.Hour

@@ -31,9 +31,15 @@ services:
       timeout: 5s
       retries: 5
   mautrix-whatsapp:
-    image: dock.mau.dev/mautrix/whatsapp:v0.2611.0
+    image: mautrix-whatsapp-patched:v0.2611.0
+    build:
+      context: ./whatsapp-image
+      args:
+        VERSION: v0.2611.0
     container_name: mautrix-whatsapp
     restart: unless-stopped
+    environment:
+      WHATSAPP_NAME_LOGIN: ${WHATSAPP_NAME_LOGIN}
     volumes:
       - ./mautrix-whatsapp:/data
     depends_on:
