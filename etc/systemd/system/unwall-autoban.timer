@@ -1,7 +1,7 @@
 [Unit]
 Description=UnWall automation ban sweep
 [Timer]
-OnCalendar=*:07/15
+OnCalendar=*:02/5
 Persistent=true
 [Install]
 WantedBy=timers.target
