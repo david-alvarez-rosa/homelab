@@ -50,6 +50,8 @@ services:
     restart: unless-stopped
     volumes:
       - ./mautrix-whatsapp-work:/data
+    ports:
+      - "127.0.0.1:29318:29318"
     depends_on:
       - synapse
 volumes:

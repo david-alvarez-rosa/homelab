@@ -36,3 +36,4 @@ etc/postfix/vmailbox filter=git-crypt diff=git-crypt
 etc/postfix/virtual filter=git-crypt diff=git-crypt
 etc/postfix/sender_login filter=git-crypt diff=git-crypt
 etc/systemd/system/relevo-sync.service filter=git-crypt diff=git-crypt
+srv/relevo.now/whatsapp.env filter=git-crypt diff=git-crypt
