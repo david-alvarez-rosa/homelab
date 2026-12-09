@@ -1,6 +1,6 @@
 services:
   synapse:
-    image: ghcr.io/element-hq/synapse:v1.166.0
+    image: ghcr.io/element-hq/synapse:v1.167.0
     container_name: synapse
     restart: unless-stopped
     environment:
