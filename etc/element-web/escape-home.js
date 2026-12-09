@@ -1,3 +1,11 @@
+try {
+  if (!localStorage.getItem("layout_bubble_migrated")) {
+    const s = JSON.parse(localStorage.getItem("mx_local_settings") || "{}");
+    s.layout = "bubble";
+    localStorage.setItem("mx_local_settings", JSON.stringify(s));
+    localStorage.setItem("layout_bubble_migrated", "1");
+  }
+} catch {}
 window.addEventListener("keydown", (e) => {
   if (e.key !== "Escape" || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || e.isComposing || e.repeat) return;
   if (!location.hash.startsWith("#/room/")) return;
