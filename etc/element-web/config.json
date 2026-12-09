@@ -19,7 +19,8 @@
         "breadcrumbs": true,
         "RoomList.showPeopleSection": false,
         "ctrlFForSearch": true,
-        "use_system_theme": true
+        "use_system_theme": true,
+        "layout": "bubble"
     },
     "io.element.e2ee": {
         "default": false,
