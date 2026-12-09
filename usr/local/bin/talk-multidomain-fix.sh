@@ -19,13 +19,3 @@ if ! grep -q "^TURN_DOMAIN=$TURN_LOCAL\$" "$ENVF"; then
     sed -i "/^TURN_SECRET=/a TURN_DOMAIN=$TURN_LOCAL" "$ENVF"
     logger -t talk-multidomain "restored TURN_DOMAIN=$TURN_LOCAL in .env"
 fi
-
-if ! docker exec "$C" grep -q "turn_server = \"$TURN_LOCAL\"" /conf/janus.jcfg 2>/dev/null; then
-    S=$(docker exec "$C" eturnalctl info 2>/dev/null | sed -n "s/^Active TURN sessions: //p")
-    if [ "${S:-1}" = 0 ]; then
-        cd "$D" && docker compose up -d --force-recreate nextcloud-aio-talk >/dev/null 2>&1
-        logger -t talk-multidomain "janus turn_server drifted from $TURN_LOCAL; recreated talk container"
-    else
-        logger -t talk-multidomain "janus turn_server drifted from $TURN_LOCAL; deferring recreate (${S:-?} active TURN sessions)"
-    fi
-fi
