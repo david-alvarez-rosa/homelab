@@ -172,8 +172,6 @@ services:
       - EUROOFFICE_ENABLED
       - COLLABORA_ENABLED
       - COLLABORA_HOST=nextcloud-aio-collabora
-      - COLLABORA_WOPI_URL=http://nextcloud-aio-apache:23973
-      - COLLABORA_WOPI_CALLBACK_URL=http://nextcloud-aio-apache:23973
       - TALK_ENABLED
       - ONLYOFFICE_HOST=nextcloud-aio-onlyoffice
       - EUROOFFICE_HOST=nextcloud-aio-eurooffice
