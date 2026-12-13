@@ -1,9 +1,0 @@
-[Unit]
-Description=Relevo client spreadsheet sync every 30 seconds
-
-[Timer]
-OnCalendar=*:*:0/30
-AccuracySec=1s
-
-[Install]
-WantedBy=timers.target
