@@ -1,0 +1,18 @@
+#!/bin/sh
+set -e
+t=$(mktemp -d)
+trap 'rm -rf "$t"' EXIT
+for d in /etc/letsencrypt/live/*/; do
+  n=$(basename "$d")
+  mkdir "$t/$n"
+  cp -L "$d/fullchain.pem" "$d/privkey.pem" "$t/$n/"
+done
+for c in /etc/lego/certificates/*.key; do
+  n=$(basename "$c" .key)
+  mkdir "$t/$n"
+  cp "/etc/lego/certificates/$n.crt" "$t/$n/fullchain.pem"
+  cp "$c" "$t/$n/privkey.pem"
+done
+rsync -rt --delete --chmod=D750,F640 --chown=root:www-data \
+  -e "ssh -i /root/.ssh/edge_certs -o IdentitiesOnly=yes -o UserKnownHostsFile=/root/.ssh/edge_known_hosts" \
+  "$t/" root@10.0.0.1:/
