@@ -1,0 +1,7 @@
+[Unit]
+Description=Relevo push notifications for new admin tasks
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/srv/relevo.now/push.sh

@@ -1,0 +1,9 @@
+[Unit]
+Description=Relevo push notifications for new admin tasks every minute
+
+[Timer]
+OnCalendar=*:*:45
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target
