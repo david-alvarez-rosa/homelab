@@ -4,5 +4,4 @@ After=docker.service
 
 [Service]
 Type=oneshot
-EnvironmentFile=/srv/relevo.now/whatsapp.env
-ExecStart=/srv/relevo.now/whatsapp.py
+ExecStart=/srv/relevo.now/whatsapp.sh
