@@ -3,13 +3,13 @@ set -eu
 C=manual-install-nextcloud-aio-talk-1
 D=/srv/cloud.alvarezrosa.com/manual-install
 ENVF=$D/.env
-EXTRA=https://cloud.alvarezmagan.com
+EXTRA="https://cloud.alvarezmagan.com, https://cloud.relevo.now"
 TURN_LOCAL=127.0.0.1
 
 [ "$(docker inspect -f "{{.State.Running}}" "$C" 2>/dev/null)" = true ] || exit 0
 
-if ! docker exec "$C" grep -q "alvarezmagan.com" /conf/signaling.conf 2>/dev/null; then
-    docker exec "$C" sed -i "s|urls = https://cloud.alvarezrosa.com\$|urls = https://cloud.alvarezrosa.com, $EXTRA|" /conf/signaling.conf
+if ! docker exec "$C" grep -qF "$EXTRA" /conf/signaling.conf 2>/dev/null; then
+    docker exec "$C" sed -i "s|^urls = https://cloud.alvarezrosa.com.*|urls = https://cloud.alvarezrosa.com, $EXTRA|" /conf/signaling.conf
     docker exec "$C" pkill -HUP -f nextcloud-spreed-signaling || true
     logger -t talk-multidomain "re-applied $EXTRA to signaling.conf and reloaded"
 fi
