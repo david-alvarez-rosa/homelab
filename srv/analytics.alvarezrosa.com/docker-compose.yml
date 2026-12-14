@@ -8,7 +8,6 @@ services:
       DATABASE_URL: postgresql://umami:${DB_PASSWORD}@db:5432/umami
       SKIP_LOCATION_HEADERS: 1
       CLIENT_IP_HEADER: X-Real-IP
-      FAVICON_URL: https://{{domain}}/favicon.ico
       ALLOWED_FRAME_URLS: https://app.relevo.now https://app-beta.relevo.now http://localhost:5173
       APP_SECRET: ${APP_SECRET}
     depends_on:
