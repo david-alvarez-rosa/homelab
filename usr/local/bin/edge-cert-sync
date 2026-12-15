@@ -2,17 +2,27 @@
 set -e
 t=$(mktemp -d)
 trap 'rm -rf "$t"' EXIT
+mkdir "$t/main" "$t/unwall"
 for d in /etc/letsencrypt/live/*/; do
   n=$(basename "$d")
-  mkdir "$t/$n"
-  cp -L "$d/fullchain.pem" "$d/privkey.pem" "$t/$n/"
+  mkdir "$t/main/$n"
+  cp -L "$d/fullchain.pem" "$d/privkey.pem" "$t/main/$n/"
 done
 for c in /etc/lego/certificates/*.key; do
   n=$(basename "$c" .key)
-  mkdir "$t/$n"
-  cp "/etc/lego/certificates/$n.crt" "$t/$n/fullchain.pem"
-  cp "$c" "$t/$n/privkey.pem"
+  mkdir "$t/main/$n"
+  cp "/etc/lego/certificates/$n.crt" "$t/main/$n/fullchain.pem"
+  cp "$c" "$t/main/$n/privkey.pem"
 done
-rsync -rt --delete --chmod=D750,F640 --chown=root:www-data \
-  -e "ssh -i /root/.ssh/edge_certs -o IdentitiesOnly=yes -o UserKnownHostsFile=/root/.ssh/edge_known_hosts" \
-  "$t/" root@10.0.0.1:/
+cp -r "$t/main/unwall.app" "$t/unwall/"
+
+push() {
+  rsync -rt --delete --timeout=60 --chmod=D750,F640 --chown=root:www-data \
+    -e "ssh -i /root/.ssh/edge_certs -o IdentitiesOnly=yes -o ConnectTimeout=15 -o UserKnownHostsFile=/root/.ssh/edge_known_hosts" \
+    "$1/" "root@$2:/"
+}
+
+rc=0
+push "$t/main" 10.0.0.1 || rc=1
+push "$t/unwall" 10.0.3.1 || rc=1
+exit $rc
