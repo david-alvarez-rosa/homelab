@@ -113,6 +113,7 @@ push_wg() {
 
 push_wg "${LTE_DIGI_WG_TOKEN:-}" wg-digi
 push_wg "${LTE_LOWI_WG_TOKEN:-}" wg-lowi
+push_wg "${UNWALL_WG_TOKEN:-}" wg-unwall
 
 push_proxy() {
   local token="$1" port="$2" status="down" out code ms msg
