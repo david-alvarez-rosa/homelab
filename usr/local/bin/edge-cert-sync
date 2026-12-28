@@ -14,7 +14,7 @@ for c in /etc/lego/certificates/*.key; do
   cp "/etc/lego/certificates/$n.crt" "$t/main/$n/fullchain.pem"
   cp "$c" "$t/main/$n/privkey.pem"
 done
-cp -r "$t/main/unwall.app" "$t/unwall/"
+cp -R "$t/main/unwall.app" "$t/unwall/"
 
 push() {
   rsync -rt --delete --timeout=60 --chmod=D750,F640 --chown=root:www-data \
