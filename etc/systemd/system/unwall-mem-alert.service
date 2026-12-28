@@ -1,0 +1,7 @@
+[Unit]
+Description=Mail an alert when UnWall nears its memory limit
+
+[Service]
+Type=oneshot
+StateDirectory=unwall-mem-alert
+ExecStart=/usr/local/sbin/unwall-mem-alert

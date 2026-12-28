@@ -1,0 +1,24 @@
+#!/bin/sh
+# Counts only memory the kernel cannot reclaim: page cache normally fills the unit up to MemoryMax.
+set -eu
+limit=${1:-7168}
+rearm=$((limit - 1024))
+flag=${STATE_DIRECTORY:-/run}/unwall-mem-alert
+stat=/sys/fs/cgroup/system.slice/unwall.service/memory.stat
+[ -r "$stat" ] || exit 0
+
+used=$(awk '$1=="anon"||$1=="shmem"||$1=="kernel"{s+=$2} $1=="slab_reclaimable"{s-=$2} END{printf "%d", s/1048576}' "$stat")
+echo "unwall holds $used MB (alert at $limit MB)"
+
+if [ "$used" -lt "$rearm" ]; then
+  rm -f "$flag"
+elif [ "$used" -ge "$limit" ] && [ ! -e "$flag" ]; then
+  {
+    echo "unwall.service holds $used MB it cannot free. It is killed and restarted at 9216 MB."
+    echo
+    systemctl show unwall -p ActiveEnterTimestamp -p NRestarts
+    echo
+    ps -eo rss,etime,comm --sort=-rss | head -8
+  } | mail -s "UnWall memory at $used MB" root
+  touch "$flag"
+fi
